@@ -1,0 +1,6 @@
+{
+  "name": "泛用型多端智慧點餐系統",
+  "description": "具備顧客平板點餐（AI 菜單辨識、QR Code付款）、結帳櫃台端、廚房後廚端及管理後台之全方位智慧點餐系統。",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

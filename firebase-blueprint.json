@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "A single drink item on the menu",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "prices": { "type": "array" }
+      },
+      "required": ["id", "name", "prices"]
+    },
+    "MenuCategory": {
+      "title": "MenuCategory",
+      "description": "A category of drinks",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "items": { "type": "array" }
+      },
+      "required": ["id", "name", "items"]
+    },
+    "MenuAddon": {
+      "title": "MenuAddon",
+      "description": "An addon ingredient",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "price": { "type": "number" }
+      },
+      "required": ["name", "price"]
+    },
+    "MenuOptions": {
+      "title": "MenuOptions",
+      "description": "Configurable drink options",
+      "type": "object",
+      "properties": {
+        "sweetness": { "type": "array" },
+        "ice": { "type": "array" }
+      },
+      "required": ["sweetness", "ice"]
+    },
+    "MenuConfig": {
+      "title": "MenuConfig",
+      "description": "Active configuration of the entire menu",
+      "type": "object",
+      "properties": {
+        "categories": { "type": "array" },
+        "addons": { "type": "array" },
+        "options": { "$ref": "#/entities/MenuOptions" },
+        "updatedAt": { "type": "string" },
+        "sourceImage": { "type": "string" }
+      },
+      "required": ["categories", "addons", "options"]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "A single drink ordered by customer",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "priceLabel": { "type": "string" },
+        "unitPrice": { "type": "number" },
+        "quantity": { "type": "number" },
+        "sweetness": { "type": "string" },
+        "ice": { "type": "string" },
+        "addons": { "type": "array" },
+        "itemTotalPrice": { "type": "number" },
+        "notes": { "type": "string" }
+      },
+      "required": ["itemId", "name", "category", "priceLabel", "unitPrice", "quantity", "sweetness", "ice", "addons", "itemTotalPrice"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer drink order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending_checkout", "preparing", "completed", "cancelled"] },
+        "createdAt": { "type": "string" },
+        "paidAt": { "type": "string" },
+        "completedAt": { "type": "string" },
+        "paymentMethod": { "type": "string" }
+      },
+      "required": ["id", "items", "totalAmount", "status"]
+    }
+  },
+  "firestore": {
+    "menus/active_menu": {
+      "schema": "MenuConfig",
+      "description": "The active menu configuration document"
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "Individual customer orders"
+    }
+  }
+}

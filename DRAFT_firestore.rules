@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Active menu rules
+    // menus/active_menu
+    match /menus/{menuId} {
+      allow read: if true;
+      allow write: if isValidId(menuId) 
+                    && menuId == "active_menu"
+                    && incoming().categories is list
+                    && incoming().addons is list;
+    }
+
+    // Orders rules
+    // orders/{orderId}
+    match /orders/{orderId} {
+      allow read: if true;
+      allow create: if isValidId(orderId) 
+                    && incoming().id == orderId 
+                    && (incoming().status == 'pending_checkout' || incoming().status == 'preparing')
+                    && incoming().totalAmount is number
+                    && incoming().items is list
+                    && incoming().items.size() <= 100;
+      allow update: if isValidId(orderId) 
+                    && incoming().id == existing().id
+                    && incoming().totalAmount == existing().totalAmount
+                    && (
+                      // Transition to preparing (paid)
+                      (existing().status == 'pending_checkout' && incoming().status == 'preparing') ||
+                      // Transition to completed
+                      (existing().status == 'preparing' && incoming().status == 'completed') ||
+                      // Transition to cancelled
+                      (incoming().status == 'cancelled')
+                    );
+      allow delete: if false; // Orders cannot be deleted
+    }
+  }
+}
