@@ -74,56 +74,56 @@ export default function App() {
     <div className="min-h-screen bg-slate-100 text-slate-900 flex flex-col font-sans">
       
       {/* Universal Top Terminal Switcher / Control panel */}
-      <header className="sticky top-0 bg-slate-900 text-white shadow-md z-30 px-4 py-3 shrink-0 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+      <header className="sticky top-0 bg-slate-900 text-white shadow-md z-30 px-4 py-3.5 shrink-0 border-b border-slate-800">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3.5">
           
           {/* Brand/System identity */}
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 bg-blue-500 rounded flex items-center justify-center shadow-inner relative">
-              <div className="w-4 h-4 bg-white rotate-45"></div>
-              <span className="absolute -top-1 -right-1 flex h-2 w-2">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 bg-blue-500 rounded-lg flex items-center justify-center shadow-inner relative shrink-0">
+              <div className="w-4.5 h-4.5 bg-white rotate-45"></div>
+              <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
               </span>
             </div>
             <div>
-              <div className="flex items-center gap-1.5">
-                <h1 className="text-sm font-bold tracking-wider">OmniOrder <span className="text-blue-400">Pro</span> Ecosystem</h1>
-                <span className="text-[9px] bg-emerald-600 text-white font-bold px-1 py-0.2 rounded font-mono">
+              <div className="flex items-center gap-2">
+                <h1 className="text-base font-bold tracking-wider">OmniOrder <span className="text-blue-400">Pro</span> Ecosystem</h1>
+                <span className="text-xs bg-emerald-600 text-white font-bold px-1.5 py-0.5 rounded font-mono">
                   LIVE
                 </span>
               </div>
-              <p className="text-[10px] text-slate-400">多端即時同步 · 雲端資料庫儲存</p>
+              <p className="text-xs text-slate-400">多端即時同步 · 雲端資料庫儲存</p>
             </div>
           </div>
 
           {/* Terminal tabs */}
-          <div className="flex bg-slate-800 p-1 rounded-xl border border-slate-700 w-full md:w-auto overflow-x-auto justify-start md:justify-center">
+          <div className="flex bg-slate-800 p-1.5 rounded-xl border border-slate-700 w-full md:w-auto overflow-x-auto justify-start md:justify-center gap-1">
             
             <button
               onClick={() => setActiveView('customer')}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-all ${
                 activeView === 'customer' 
                   ? 'bg-blue-600 text-white shadow-sm' 
                   : 'text-slate-300 hover:text-white'
               }`}
             >
-              <Tablet className="w-3.5 h-3.5" />
+              <Tablet className="w-4 h-4" />
               <span>📱 顧客自助端</span>
             </button>
 
             <button
               onClick={() => setActiveView('checkout')}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-all ${
                 activeView === 'checkout' 
                   ? 'bg-blue-600 text-white shadow-sm' 
                   : 'text-slate-300 hover:text-white'
               }`}
             >
-              <Store className="w-3.5 h-3.5" />
+              <Store className="w-4 h-4" />
               <span>🏪 櫃台結帳端</span>
               {orders.filter(o => o.status === 'pending_checkout').length > 0 && (
-                <span className="bg-amber-500 text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center animate-bounce">
+                <span className="bg-amber-500 text-white text-xs font-black px-1.5 py-0.5 rounded-full flex items-center justify-center animate-bounce">
                   {orders.filter(o => o.status === 'pending_checkout').length}
                 </span>
               )}
@@ -131,16 +131,16 @@ export default function App() {
 
             <button
               onClick={() => setActiveView('kitchen')}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-all ${
                 activeView === 'kitchen' 
                   ? 'bg-blue-600 text-white shadow-sm' 
                   : 'text-slate-300 hover:text-white'
               }`}
             >
-              <ChefHat className="w-3.5 h-3.5" />
+              <ChefHat className="w-4 h-4" />
               <span>🍳 廚房後廚端</span>
               {orders.filter(o => o.status === 'preparing').length > 0 && (
-                <span className="bg-amber-500 text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center animate-pulse">
+                <span className="bg-amber-500 text-white text-xs font-black px-1.5 py-0.5 rounded-full flex items-center justify-center animate-pulse">
                   {orders.filter(o => o.status === 'preparing').length}
                 </span>
               )}
@@ -148,13 +148,13 @@ export default function App() {
 
             <button
               onClick={() => setActiveView('admin')}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-all ${
                 activeView === 'admin' 
                   ? 'bg-blue-600 text-white shadow-sm' 
                   : 'text-slate-300 hover:text-white'
               }`}
             >
-              <Settings className="w-3.5 h-3.5" />
+              <Settings className="w-4 h-4" />
               <span>⚙️ 系統管理後台</span>
             </button>
 
@@ -203,7 +203,7 @@ export default function App() {
       </main>
 
       {/* Aesthetic Footer */}
-      <footer className="h-10 bg-slate-200 border-t border-slate-300 flex items-center px-8 justify-between shrink-0 text-[10px] text-slate-500">
+      <footer className="h-10 bg-slate-200 border-t border-slate-300 flex items-center px-8 justify-between shrink-0 text-xs text-slate-600 font-medium">
         <div className="flex gap-4">
           <div className="flex items-center gap-1">
             <div className="w-2 h-2 rounded-full bg-emerald-500"></div>

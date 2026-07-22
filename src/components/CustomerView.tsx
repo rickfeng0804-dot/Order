@@ -246,21 +246,21 @@ export default function CustomerView({ menu, onMenuUpdated }: CustomerViewProps)
 
         {/* Brand Banner */}
         <div className="bg-slate-900 text-white px-4 py-3 flex items-center justify-between shadow-sm shrink-0">
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-blue-500 rounded flex items-center justify-center shrink-0">
-              <div className="w-3 h-3 bg-white rotate-45"></div>
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 bg-blue-500 rounded flex items-center justify-center shrink-0">
+              <div className="w-3.5 h-3.5 bg-white rotate-45"></div>
             </div>
             <div>
-              <h1 className="text-xs font-bold tracking-wide">OmniOrder Pro · 自助點餐</h1>
-              <p className="text-[9px] text-slate-400">Wu Cha Dao Interactive Kiosk</p>
+              <h1 className="text-sm font-bold tracking-wide">OmniOrder Pro · 自助點餐</h1>
+              <p className="text-xs text-slate-400">Wu Cha Dao Interactive Kiosk</p>
             </div>
           </div>
           <button 
             onClick={() => fileInputRef.current?.click()}
-            className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-[10px] text-white px-2.5 py-1 rounded-full font-medium transition-colors shadow-sm"
+            className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-xs text-white px-3 py-1.5 rounded-full font-medium transition-colors shadow-sm"
             title="上傳新菜單辨識"
           >
-            <Upload className="w-3 h-3" />
+            <Upload className="w-3.5 h-3.5" />
             <span>AI 換菜單</span>
           </button>
           <input 
@@ -278,19 +278,19 @@ export default function CustomerView({ menu, onMenuUpdated }: CustomerViewProps)
           {/* AI Scanner Banner */}
           {isScanningMenu && (
             <div className="bg-blue-50 border border-blue-100 text-blue-800 p-4 rounded-xl flex items-center gap-3 animate-pulse">
-              <Loader2 className="w-5 h-5 animate-spin text-blue-600" shrink-0="true" />
-              <div className="text-xs">
-                <span className="font-semibold block">AI 智慧菜單辨識中...</span>
-                <span>Gemini 2.5 正在為您精準提取商品、價格與分類...</span>
+              <Loader2 className="w-6 h-6 animate-spin text-blue-600 shrink-0" />
+              <div className="text-sm">
+                <span className="font-semibold block text-base">AI 智慧菜單辨識中...</span>
+                <span className="text-xs text-blue-700">Gemini 2.5 正在為您精準提取商品、價格與分類...</span>
               </div>
             </div>
           )}
 
           {scanError && (
-            <div className="bg-red-50 border border-red-200 text-red-800 p-3.5 rounded-xl flex items-start gap-2.5 text-xs">
-              <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+            <div className="bg-red-50 border border-red-200 text-red-800 p-4 rounded-xl flex items-start gap-2.5 text-sm">
+              <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
               <div>
-                <span className="font-semibold block mb-0.5">辨識發生錯誤</span>
+                <span className="font-semibold block mb-0.5 text-base">辨識發生錯誤</span>
                 <span>{scanError}</span>
               </div>
             </div>
@@ -299,35 +299,35 @@ export default function CustomerView({ menu, onMenuUpdated }: CustomerViewProps)
           {/* Menu display lists */}
           {!isScanningMenu && menu.categories.map((category) => (
             <div key={category.id} className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
-              <div className="flex items-center gap-1.5 border-b border-slate-100 pb-2.5 mb-3">
-                <div className="w-1.5 h-4 bg-blue-600 rounded-full"></div>
-                <h3 className="font-bold text-slate-800 text-sm tracking-wide">{category.name}</h3>
-                <span className="text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded ml-auto">
+              <div className="flex items-center gap-2 border-b border-slate-100 pb-2.5 mb-3">
+                <div className="w-2 h-5 bg-blue-600 rounded-full"></div>
+                <h3 className="font-bold text-slate-800 text-base tracking-wide">{category.name}</h3>
+                <span className="text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full font-semibold ml-auto">
                   {category.items.length} 項
                 </span>
               </div>
 
-              <div className="divide-y divide-slate-50">
+              <div className="divide-y divide-slate-100">
                 {category.items.map((item) => {
                   const itemInCart = cart.filter(c => c.item.id === item.id);
                   const inCartQty = itemInCart.reduce((s, c) => s + c.quantity, 0);
 
                   return (
-                    <div key={item.id} className="py-2.5 flex items-center justify-between group">
+                    <div key={item.id} className="py-3 flex items-center justify-between group">
                       <div className="flex-1 pr-2">
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-sm font-medium text-slate-800">{item.name}</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-base font-bold text-slate-800">{item.name}</span>
                           {inCartQty > 0 && (
-                            <span className="text-[10px] font-bold bg-blue-100 text-blue-700 px-1.5 py-0.2 rounded-full">
+                            <span className="text-xs font-bold bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
                               已選 {inCartQty}
                             </span>
                           )}
                         </div>
                         {/* Display size options & pricing */}
-                        <div className="flex flex-wrap gap-2 mt-1">
+                        <div className="flex flex-wrap gap-2 mt-1.5">
                           {item.prices.map((p, idx) => (
-                            <span key={idx} className="text-[11px] font-mono text-slate-500 bg-slate-50 border border-slate-200/60 rounded px-1.5 py-0.2">
-                              {p.label}: <span className="font-semibold text-slate-700">${p.price}</span>
+                            <span key={idx} className="text-xs font-mono text-slate-600 bg-slate-50 border border-slate-200 rounded px-2 py-0.5">
+                              {p.label}: <span className="font-bold text-slate-800">${p.price}</span>
                             </span>
                           ))}
                         </div>
@@ -339,9 +339,9 @@ export default function CustomerView({ menu, onMenuUpdated }: CustomerViewProps)
                           setSelectedItem(item);
                           setSelectedCategoryName(category.name);
                         }}
-                        className="flex items-center justify-center gap-1 bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs rounded-lg px-3 py-1.5 transition-all shadow-sm active:scale-95 shrink-0 ml-2"
+                        className="flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl px-4 py-2 transition-all shadow-sm active:scale-95 shrink-0 ml-2"
                       >
-                        <Plus className="w-3 h-3" />
+                        <Plus className="w-4 h-4" />
                         <span>點餐</span>
                       </button>
                     </div>
@@ -355,8 +355,8 @@ export default function CustomerView({ menu, onMenuUpdated }: CustomerViewProps)
           {menu.categories.length === 0 && (
             <div className="py-20 text-center space-y-4">
               <ShoppingBag className="w-12 h-12 text-slate-300 mx-auto" />
-              <div className="text-slate-500 text-sm">
-                菜單尚無資料，請點擊上方 <span className="font-semibold text-blue-600">AI 換菜單</span> 載入。
+              <div className="text-slate-500 text-base">
+                菜單尚無資料，請點擊上方 <span className="font-bold text-blue-600">AI 換菜單</span> 載入。
               </div>
             </div>
           )}
@@ -365,34 +365,34 @@ export default function CustomerView({ menu, onMenuUpdated }: CustomerViewProps)
 
         {/* Tablet Bottom Cart Overlay / Action */}
         {cart.length > 0 && (
-          <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200/70 p-3.5 flex items-center justify-between shrink-0 z-10">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-blue-100 text-blue-700 rounded-xl flex items-center justify-center relative">
-                <ShoppingBag className="w-5.5 h-5.5" />
-                <span className="absolute -top-1.5 -right-1.5 bg-blue-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">
+          <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200/70 p-4 flex items-center justify-between shrink-0 z-10">
+            <div className="flex items-center gap-3.5">
+              <div className="w-11 h-11 bg-blue-100 text-blue-700 rounded-xl flex items-center justify-center relative shrink-0">
+                <ShoppingBag className="w-6 h-6" />
+                <span className="absolute -top-1.5 -right-1.5 bg-blue-600 text-white text-xs font-bold w-5.5 h-5.5 rounded-full flex items-center justify-center border-2 border-white">
                   {cart.reduce((sum, c) => sum + c.quantity, 0)}
                 </span>
               </div>
               <div>
-                <p className="text-xs text-slate-500">已選品項總計</p>
-                <p className="text-base font-bold text-blue-600 font-mono">${totalCartAmount}</p>
+                <p className="text-xs text-slate-500 font-medium">已選品項總計</p>
+                <p className="text-xl font-bold text-blue-600 font-mono">${totalCartAmount}</p>
               </div>
             </div>
             
             <button
               onClick={handleCheckout}
               disabled={isCreatingOrder}
-              className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-400 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-all shadow-md active:scale-95"
+              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-400 text-white font-bold text-base px-6 py-3 rounded-xl transition-all shadow-md active:scale-95"
             >
               {isCreatingOrder ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 className="w-5 h-5 animate-spin" />
                   <span>建立中...</span>
                 </>
               ) : (
                 <>
                   <span>確認結帳</span>
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className="w-5 h-5" />
                 </>
               )}
             </button>
@@ -411,76 +411,76 @@ export default function CustomerView({ menu, onMenuUpdated }: CustomerViewProps)
         
         {/* Cart items details & config panel */}
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col flex-1 min-h-[300px]">
-          <h2 className="text-base font-semibold text-slate-800 mb-4 flex items-center gap-2">
+          <h2 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
             <ShoppingBag className="w-5 h-5 text-blue-600" />
             <span>目前購物車明細</span>
-            <span className="text-xs text-slate-500 font-normal ml-auto">
+            <span className="text-sm text-slate-500 font-medium ml-auto">
               (共 {cart.reduce((s, c) => s + c.quantity, 0)} 品項)
             </span>
           </h2>
 
-          <div className="flex-1 overflow-y-auto space-y-3 max-h-[320px] pr-1">
+          <div className="flex-1 overflow-y-auto space-y-3.5 max-h-[340px] pr-1">
             {cart.map((cartItem) => (
-              <div key={cartItem.id} className="bg-slate-50/50 hover:bg-slate-50 border border-slate-100 rounded-xl p-3 flex justify-between items-start transition-colors">
-                <div className="space-y-1">
+              <div key={cartItem.id} className="bg-slate-50/70 hover:bg-slate-50 border border-slate-150 rounded-xl p-3.5 flex justify-between items-start transition-colors">
+                <div className="space-y-1.5">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-medium text-sm text-slate-800">{cartItem.item.name}</span>
-                    <span className="text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.2 rounded font-medium">
+                    <span className="font-bold text-base text-slate-800">{cartItem.item.name}</span>
+                    <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">
                       {cartItem.categoryName}
                     </span>
-                    <span className="text-[10px] bg-slate-200 text-slate-700 px-1.5 py-0.2 rounded font-semibold font-mono">
+                    <span className="text-xs bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-bold font-mono">
                       {cartItem.priceLabel}
                     </span>
                   </div>
                   
                   {/* Customizations display */}
-                  <div className="flex flex-wrap gap-x-2 gap-y-0.5 text-xs text-slate-500">
+                  <div className="flex flex-wrap gap-x-2 gap-y-0.5 text-sm text-slate-600 font-medium">
                     <span>{cartItem.sweetness}</span>
                     <span className="text-slate-300">|</span>
                     <span>{cartItem.ice}</span>
                     {cartItem.addons.length > 0 && (
                       <>
                         <span className="text-slate-300">|</span>
-                        <span className="text-blue-600 font-medium">
+                        <span className="text-blue-600 font-bold">
                           加: {cartItem.addons.map(a => a.name).join(', ')}
                         </span>
                       </>
                     )}
                   </div>
 
-                  <p className="text-xs font-mono font-bold text-slate-700">
+                  <p className="text-xs font-mono font-bold text-slate-600">
                     單價: ${cartItem.unitPrice} × {cartItem.quantity}
                   </p>
                 </div>
 
                 {/* Counter & Action */}
-                <div className="flex flex-col items-end gap-2.5 shrink-0">
-                  <span className="text-sm font-bold font-mono text-blue-600">
+                <div className="flex flex-col items-end gap-2 shrink-0">
+                  <span className="text-base font-bold font-mono text-blue-600">
                     ${cartItem.unitPrice * cartItem.quantity}
                   </span>
                   
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => updateCartQuantity(cartItem.id, -1)}
-                      className="p-1 rounded bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 active:scale-90"
+                      className="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 active:scale-90"
                     >
-                      <Minus className="w-3 h-3" />
+                      <Minus className="w-3.5 h-3.5" />
                     </button>
-                    <span className="text-xs font-bold font-mono px-2 text-slate-800">
+                    <span className="text-sm font-bold font-mono px-2 text-slate-800">
                       {cartItem.quantity}
                     </span>
                     <button
                       onClick={() => updateCartQuantity(cartItem.id, 1)}
-                      className="p-1 rounded bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 active:scale-90"
+                      className="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 active:scale-90"
                     >
-                      <Plus className="w-3 h-3" />
+                      <Plus className="w-3.5 h-3.5" />
                     </button>
                     <button
                       onClick={() => removeCartItem(cartItem.id)}
-                      className="p-1 rounded bg-red-50 hover:bg-red-100 border border-red-100 text-red-500 ml-1 transition-colors active:scale-90"
+                      className="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-100 text-red-500 ml-1 transition-colors active:scale-90"
                       title="刪除"
                     >
-                      <Trash2 className="w-3 h-3" />
+                      <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
@@ -489,8 +489,8 @@ export default function CustomerView({ menu, onMenuUpdated }: CustomerViewProps)
 
             {cart.length === 0 && (
               <div className="h-full flex flex-col items-center justify-center text-center py-12 text-slate-400">
-                <ShoppingBag className="w-10 h-10 mb-2.5 stroke-[1.5]" />
-                <p className="text-xs">請點擊左側平板進行點餐</p>
+                <ShoppingBag className="w-12 h-12 mb-3 stroke-[1.5]" />
+                <p className="text-sm font-medium">請點擊左側平板進行點餐</p>
               </div>
             )}
           </div>
@@ -498,14 +498,14 @@ export default function CustomerView({ menu, onMenuUpdated }: CustomerViewProps)
           {cart.length > 0 && (
             <div className="border-t border-slate-150 pt-4 mt-auto">
               <div className="flex justify-between items-center text-slate-800 font-bold mb-3.5">
-                <span className="text-sm">結帳金額總計:</span>
-                <span className="text-lg font-mono text-blue-600">${totalCartAmount}</span>
+                <span className="text-base">結帳金額總計:</span>
+                <span className="text-2xl font-mono text-blue-600">${totalCartAmount}</span>
               </div>
               <button
                 onClick={() => setCart([])}
-                className="w-full text-xs font-semibold text-slate-500 hover:text-slate-700 border border-slate-200 py-2 rounded-xl hover:bg-slate-50 transition-colors flex items-center justify-center gap-1.5"
+                className="w-full text-sm font-bold text-slate-600 hover:text-slate-800 border border-slate-200 py-2.5 rounded-xl hover:bg-slate-50 transition-colors flex items-center justify-center gap-2"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <Trash2 className="w-4 h-4" />
                 <span>清空購物車</span>
               </button>
             </div>
@@ -516,17 +516,17 @@ export default function CustomerView({ menu, onMenuUpdated }: CustomerViewProps)
         <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3.5">
           <div className="flex items-center gap-2 text-blue-600">
             <Sparkles className="w-5 h-5 text-blue-500" />
-            <h3 className="text-sm font-semibold">智慧平板自助點餐指南</h3>
+            <h3 className="text-base font-bold">智慧平板自助點餐指南</h3>
           </div>
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <p className="text-sm text-slate-600 leading-relaxed">
             此點餐機提供全自動化的顧客自助服務。點選左側飲品/餐點，設定專屬的
-            <span className="font-semibold text-slate-800"> 尺寸規格與客製化加料</span>，
-            完成後點擊 <span className="font-semibold text-slate-800">確認結帳</span> 即會自動產生專屬付費 QR Code。
+            <span className="font-bold text-slate-800"> 尺寸規格與客製化加料</span>，
+            完成後點擊 <span className="font-bold text-slate-800">確認結帳</span> 即會自動產生專屬付費 QR Code。
           </p>
-          <div className="bg-slate-50 border border-slate-150 rounded-xl p-3 text-xs text-slate-500 space-y-1">
-            <span className="font-semibold text-slate-700 block">💡 商家測試提示:</span>
-            <ul className="list-disc pl-4 space-y-1">
-              <li>點選左上方 <span className="text-blue-600 font-medium">AI 換菜單</span> 可上傳任意飲料或餐點菜單圖片！</li>
+          <div className="bg-slate-50 border border-slate-150 rounded-xl p-3.5 text-xs text-slate-600 space-y-1.5">
+            <span className="font-bold text-slate-800 block text-sm">💡 商家測試提示:</span>
+            <ul className="list-disc pl-4 space-y-1 text-xs">
+              <li>點選左上方 <span className="text-blue-600 font-bold">AI 換菜單</span> 可上傳任意飲料或餐點菜單圖片！</li>
               <li>上傳後 Gemini 會自動識別系列名稱、品名與價格規格。</li>
             </ul>
           </div>
@@ -542,52 +542,52 @@ export default function CustomerView({ menu, onMenuUpdated }: CustomerViewProps)
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl border border-slate-200"
+              className="bg-white rounded-3xl w-full max-w-md overflow-hidden shadow-2xl border border-slate-200"
             >
-              <div className="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+              <div className="bg-slate-900 text-white px-6 py-4.5 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] tracking-wider text-blue-400 uppercase font-bold">{selectedCategoryName}</span>
-                  <h3 className="text-base font-bold">{selectedItem.name}</h3>
+                  <span className="text-xs tracking-wider text-blue-400 uppercase font-bold">{selectedCategoryName}</span>
+                  <h3 className="text-lg font-bold">{selectedItem.name}</h3>
                 </div>
                 <button 
                   onClick={() => setSelectedItem(null)}
-                  className="p-1 rounded-full hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
+                  className="p-1.5 rounded-full hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
                 >
                   <Minus className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="p-5 space-y-4 max-h-[450px] overflow-y-auto">
+              <div className="p-6 space-y-5 max-h-[480px] overflow-y-auto">
                 {/* 1. Size Selection */}
-                <div className="space-y-1.5">
-                  <span className="text-xs font-bold text-slate-700 block">規格 / 尺寸</span>
-                  <div className="flex gap-2">
+                <div className="space-y-2">
+                  <span className="text-sm font-bold text-slate-800 block">規格 / 尺寸</span>
+                  <div className="flex gap-2.5">
                     {selectedItem.prices.map((p, i) => (
                       <button
                         key={i}
                         onClick={() => setCustomSize(p.label)}
-                        className={`flex-1 py-2 px-3 border rounded-xl text-center transition-all ${
+                        className={`flex-1 py-2.5 px-3 border rounded-xl text-center transition-all ${
                           customSize === p.label 
                             ? 'border-blue-600 bg-blue-50 text-blue-700 font-bold shadow-sm' 
                             : 'border-slate-200 text-slate-600 hover:bg-slate-50'
                         }`}
                       >
-                        <span className="block text-xs">{p.label}</span>
-                        <span className="block text-xs font-mono mt-0.5">${p.price}</span>
+                        <span className="block text-sm">{p.label}</span>
+                        <span className="block text-sm font-mono font-bold mt-0.5">${p.price}</span>
                       </button>
                     ))}
                   </div>
                 </div>
 
                 {/* 2. Sweetness Selection */}
-                <div className="space-y-1.5">
-                  <span className="text-xs font-bold text-slate-700 block">甜度選擇</span>
-                  <div className="grid grid-cols-3 gap-2">
+                <div className="space-y-2">
+                  <span className="text-sm font-bold text-slate-800 block">甜度選擇</span>
+                  <div className="grid grid-cols-3 gap-2.5">
                     {menu.options.sweetness.map((s, i) => (
                       <button
                         key={i}
                         onClick={() => setCustomSweetness(s)}
-                        className={`py-2 px-1 border rounded-xl text-center text-xs transition-all ${
+                        className={`py-2.5 px-2 border rounded-xl text-center text-sm transition-all ${
                           customSweetness === s 
                             ? 'border-blue-600 bg-blue-50 text-blue-700 font-bold shadow-sm' 
                             : 'border-slate-200 text-slate-600 hover:bg-slate-50'
@@ -600,14 +600,14 @@ export default function CustomerView({ menu, onMenuUpdated }: CustomerViewProps)
                 </div>
 
                 {/* 3. Ice Selection */}
-                <div className="space-y-1.5">
-                  <span className="text-xs font-bold text-slate-700 block">冰塊選擇</span>
-                  <div className="grid grid-cols-3 gap-2">
+                <div className="space-y-2">
+                  <span className="text-sm font-bold text-slate-800 block">冰塊選擇</span>
+                  <div className="grid grid-cols-3 gap-2.5">
                     {menu.options.ice.map((ic, i) => (
                       <button
                         key={i}
                         onClick={() => setCustomIce(ic)}
-                        className={`py-2 px-1 border rounded-xl text-center text-xs transition-all ${
+                        className={`py-2.5 px-2 border rounded-xl text-center text-sm transition-all ${
                           customIce === ic 
                             ? 'border-blue-600 bg-blue-50 text-blue-700 font-bold shadow-sm' 
                             : 'border-slate-200 text-slate-600 hover:bg-slate-50'
@@ -621,24 +621,24 @@ export default function CustomerView({ menu, onMenuUpdated }: CustomerViewProps)
 
                 {/* 4. Addons Selection */}
                 {menu.addons.length > 0 && (
-                  <div className="space-y-1.5">
-                    <span className="text-xs font-bold text-slate-700 block">加料專區 (可多選)</span>
-                    <div className="flex flex-wrap gap-2">
+                  <div className="space-y-2">
+                    <span className="text-sm font-bold text-slate-800 block">加料專區 (可多選)</span>
+                    <div className="flex flex-wrap gap-2.5">
                       {menu.addons.map((addon, i) => {
                         const isSelected = customAddons.some(a => a.name === addon.name);
                         return (
                           <button
                             key={i}
                             onClick={() => toggleAddon(addon)}
-                            className={`py-1.5 px-3 border rounded-xl text-xs transition-all flex items-center gap-1 ${
+                            className={`py-2 px-3.5 border rounded-xl text-sm transition-all flex items-center gap-1.5 ${
                               isSelected 
-                                ? 'border-blue-600 bg-blue-50 text-blue-700 font-semibold' 
+                                ? 'border-blue-600 bg-blue-50 text-blue-700 font-bold' 
                                 : 'border-slate-200 text-slate-600 hover:bg-slate-50'
                             }`}
                           >
                             <span>{addon.name}</span>
-                            <span className="text-[10px] font-mono text-slate-400">+${addon.price}</span>
-                            {isSelected && <Check className="w-3 h-3 text-blue-600 ml-0.5" />}
+                            <span className="text-xs font-mono text-slate-400">+${addon.price}</span>
+                            {isSelected && <Check className="w-4 h-4 text-blue-600 ml-0.5" />}
                           </button>
                         );
                       })}
@@ -647,21 +647,21 @@ export default function CustomerView({ menu, onMenuUpdated }: CustomerViewProps)
                 )}
 
                 {/* 5. Quantity Select */}
-                <div className="flex items-center justify-between border-t border-slate-100 pt-3">
-                  <span className="text-xs font-bold text-slate-700">購買數量</span>
+                <div className="flex items-center justify-between border-t border-slate-150 pt-4">
+                  <span className="text-sm font-bold text-slate-800">購買數量</span>
                   <div className="flex items-center gap-3">
                     <button
                       onClick={() => setCustomQuantity(Math.max(1, customQuantity - 1))}
-                      className="w-8 h-8 rounded-full border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 transition-colors"
+                      className="w-9 h-9 rounded-full border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-700 transition-colors"
                     >
                       <Minus className="w-4 h-4" />
                     </button>
-                    <span className="font-mono font-bold text-sm text-slate-800 w-6 text-center">
+                    <span className="font-mono font-bold text-base text-slate-800 w-8 text-center">
                       {customQuantity}
                     </span>
                     <button
                       onClick={() => setCustomQuantity(customQuantity + 1)}
-                      className="w-8 h-8 rounded-full border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 transition-colors"
+                      className="w-9 h-9 rounded-full border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-700 transition-colors"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
@@ -671,16 +671,16 @@ export default function CustomerView({ menu, onMenuUpdated }: CustomerViewProps)
               </div>
 
               {/* Action Buttons */}
-              <div className="bg-slate-50 px-5 py-4 border-t border-slate-150 flex gap-3">
+              <div className="bg-slate-50 px-6 py-4 border-t border-slate-150 flex gap-3">
                 <button
                   onClick={() => setSelectedItem(null)}
-                  className="flex-1 border border-slate-300 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-semibold text-xs transition-colors"
+                  className="flex-1 border border-slate-300 py-3 rounded-xl text-slate-700 hover:bg-slate-100 font-bold text-sm transition-colors"
                 >
                   取消
                 </button>
                 <button
                   onClick={handleAddToCart}
-                  className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-xl font-semibold text-xs transition-all shadow-sm active:scale-95"
+                  className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-bold text-sm transition-all shadow-sm active:scale-95"
                 >
                   加入購物車
                 </button>
@@ -698,41 +698,41 @@ export default function CustomerView({ menu, onMenuUpdated }: CustomerViewProps)
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl border border-slate-200 text-slate-800"
+              className="bg-white rounded-3xl w-full max-w-md overflow-hidden shadow-2xl border border-slate-200 text-slate-800"
             >
               {/* Header */}
-              <div className="bg-slate-900 text-white px-5 py-4.5 text-center">
-                <h3 className="font-semibold text-base">點餐完成！請出示付款碼</h3>
-                <p className="text-xs text-slate-300 mt-1">
-                  單號：<span className="font-mono font-semibold text-blue-400">#{checkoutOrder.id}</span>
+              <div className="bg-slate-900 text-white px-6 py-5 text-center">
+                <h3 className="font-bold text-lg">點餐完成！請出示付款碼</h3>
+                <p className="text-sm text-slate-300 mt-1">
+                  單號：<span className="font-mono font-bold text-blue-400">#{checkoutOrder.id}</span>
                 </p>
               </div>
 
               {/* QR Code and Pricing */}
               <div className="p-6 flex flex-col items-center text-center space-y-4">
-                <div className="p-3 bg-white rounded-2xl border border-slate-150 shadow-inner">
+                <div className="p-3.5 bg-white rounded-2xl border border-slate-150 shadow-inner">
                   {qrCodeUrl ? (
-                    <img src={qrCodeUrl} alt="Payment QR Code" className="w-48 h-48 block" referrerPolicy="no-referrer" />
+                    <img src={qrCodeUrl} alt="Payment QR Code" className="w-52 h-52 block" referrerPolicy="no-referrer" />
                   ) : (
-                    <div className="w-48 h-48 bg-slate-100 animate-pulse flex items-center justify-center rounded-lg">
-                      <QrCode className="w-10 h-10 text-slate-400" />
+                    <div className="w-52 h-52 bg-slate-100 animate-pulse flex items-center justify-center rounded-lg">
+                      <QrCode className="w-12 h-12 text-slate-400" />
                     </div>
                   )}
                 </div>
 
                 <div className="space-y-1">
-                  <p className="text-xs text-slate-500">應付金額</p>
-                  <p className="text-2xl font-bold font-mono text-blue-600">${checkoutOrder.totalAmount}</p>
+                  <p className="text-sm text-slate-500 font-medium">應付金額</p>
+                  <p className="text-3xl font-bold font-mono text-blue-600">${checkoutOrder.totalAmount}</p>
                 </div>
 
-                <div className="bg-blue-50 text-blue-800 text-[11px] p-3 rounded-xl border border-blue-100 leading-relaxed max-w-[280px]">
+                <div className="bg-blue-50 text-blue-900 text-xs p-3.5 rounded-xl border border-blue-100 leading-relaxed max-w-[300px]">
                   <span>請攜帶手機掃描此 QR code 或直接前往<strong>結帳櫃台</strong>出示此畫面給店員掃碼結帳。您的訂單已同步傳送至店員端！</span>
                 </div>
               </div>
 
               {/* Simulation triggers for testing */}
-              <div className="px-5 py-3 bg-slate-100 border-t border-b border-slate-200 flex flex-col gap-1.5">
-                <span className="text-[10px] text-slate-500 font-bold tracking-wider uppercase block text-center">
+              <div className="px-6 py-3.5 bg-slate-100 border-t border-b border-slate-200 flex flex-col gap-2">
+                <span className="text-xs text-slate-600 font-bold tracking-wider uppercase block text-center">
                   💡 系統模擬功能 (點擊可立即測試流程)
                 </span>
                 <button
@@ -741,21 +741,21 @@ export default function CustomerView({ menu, onMenuUpdated }: CustomerViewProps)
                     await updateOrderStatus(checkoutOrder.id, 'preparing');
                     setCheckoutComplete(true);
                   }}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold py-1.5 rounded-lg transition-colors flex items-center justify-center gap-1"
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2 rounded-xl transition-colors flex items-center justify-center gap-1.5 shadow-sm"
                 >
-                  <Check className="w-3.5 h-3.5" />
+                  <Check className="w-4 h-4" />
                   <span>模擬顧客直接手機付款成功</span>
                 </button>
               </div>
 
               {/* Action */}
-              <div className="bg-slate-50 px-5 py-4 flex gap-3 justify-center">
+              <div className="bg-slate-50 px-6 py-4 flex gap-3 justify-center">
                 <button
                   onClick={() => {
                     setCheckoutOrder(null);
                     setCheckoutComplete(false);
                   }}
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-xl font-semibold text-xs transition-colors shadow-sm text-center"
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-bold text-sm transition-colors shadow-sm text-center"
                 >
                   {checkoutComplete ? '回到主畫面' : '完成，關閉視窗'}
                 </button>

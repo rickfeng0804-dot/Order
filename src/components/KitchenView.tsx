@@ -96,25 +96,25 @@ export default function KitchenView({ orders }: KitchenViewProps) {
       {/* Upper overview stats bar */}
       <div className="bg-slate-900 text-white p-5 rounded-2xl flex flex-wrap items-center justify-between gap-4 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center shrink-0">
             <ChefHat className="w-6 h-6 text-blue-200" />
           </div>
           <div>
-            <h2 className="text-base font-bold tracking-wide">廚房出餐工作端 (KDS)</h2>
-            <p className="text-xs text-slate-300">請依單號順序配料、調茶、並點擊完成出餐</p>
+            <h2 className="text-lg font-bold tracking-wide">廚房出餐工作端 (KDS)</h2>
+            <p className="text-sm text-slate-300">請依單號順序配料、調茶、並點擊完成出餐</p>
           </div>
         </div>
 
         <div className="flex items-center gap-6 text-center">
           <div className="bg-slate-800 px-4 py-2 rounded-xl border border-slate-700">
-            <p className="text-[10px] text-slate-400">目前待製作</p>
-            <p className="text-lg font-bold font-mono text-blue-400">{preparingOrders.length} 單</p>
+            <p className="text-xs text-slate-400 font-medium">目前待製作</p>
+            <p className="text-xl font-bold font-mono text-blue-400">{preparingOrders.length} 單</p>
           </div>
           <div className="bg-slate-800 px-4 py-2 rounded-xl border border-slate-700">
-            <p className="text-[10px] text-slate-400">系統音效</p>
-            <div className="flex items-center gap-1 mt-0.5 justify-center">
+            <p className="text-xs text-slate-400 font-medium">系統音效</p>
+            <div className="flex items-center gap-1.5 mt-0.5 justify-center">
               <Volume2 className="w-4 h-4 text-emerald-400" />
-              <span className="text-xs text-emerald-400 font-semibold">已啟動</span>
+              <span className="text-sm text-emerald-400 font-bold">已啟動</span>
             </div>
           </div>
         </div>
@@ -140,20 +140,20 @@ export default function KitchenView({ orders }: KitchenViewProps) {
                 {/* Ticket Header */}
                 <div className="bg-slate-50 border-b border-slate-200 px-4 py-3.5 flex justify-between items-center">
                   <div className="space-y-0.5">
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-mono font-black text-blue-600 text-base">#{order.id}</span>
-                      <span className="text-[10px] font-bold bg-blue-50 text-blue-700 px-1.5 py-0.2 rounded border border-blue-100">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono font-black text-blue-600 text-xl">#{order.id}</span>
+                      <span className="text-xs font-bold bg-blue-100 text-blue-700 px-2 py-0.5 rounded border border-blue-200">
                         第 {preparingOrders.length - index} 順位
                       </span>
                     </div>
-                    <p className="text-[10px] font-mono text-slate-400">
+                    <p className="text-xs font-mono text-slate-500 font-medium">
                       結帳：{order.paidAt ? new Date(order.paidAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '模擬付費'}
                     </p>
                   </div>
 
                   {/* Timer */}
-                  <div className={`px-2.5 py-1 rounded-lg border text-xs font-semibold font-mono flex items-center gap-1.5 ${timerClass}`}>
-                    <Clock className="w-3.5 h-3.5 shrink-0" />
+                  <div className={`px-3 py-1.5 rounded-xl border text-sm font-bold font-mono flex items-center gap-1.5 ${timerClass}`}>
+                    <Clock className="w-4 h-4 shrink-0" />
                     <span>{getElapsedMinutes(order.createdAt)}</span>
                   </div>
                 </div>
@@ -161,42 +161,42 @@ export default function KitchenView({ orders }: KitchenViewProps) {
                 {/* Ticket Content */}
                 <div className="p-4.5 flex-1 overflow-y-auto space-y-3.5">
                   {order.items.map((item, itemIdx) => (
-                    <div key={itemIdx} className="bg-slate-50/70 border border-slate-100 rounded-xl p-3 space-y-1">
+                    <div key={itemIdx} className="bg-slate-50/80 border border-slate-200/80 rounded-xl p-3.5 space-y-1.5">
                       
                       {/* Title & Quantity */}
                       <div className="flex justify-between items-start">
-                        <span className="font-bold text-sm text-slate-800">{item.name}</span>
-                        <span className="font-black font-mono text-sm bg-blue-600 text-white px-2.5 py-0.5 rounded-lg shrink-0 ml-2">
+                        <span className="font-bold text-base text-slate-800">{item.name}</span>
+                        <span className="font-black font-mono text-base bg-blue-600 text-white px-3 py-0.5 rounded-lg shrink-0 ml-2 shadow-sm">
                           × {item.quantity}
                         </span>
                       </div>
 
                       {/* Drink Size */}
                       <div className="flex items-center gap-1">
-                        <span className="text-[10px] bg-slate-200 text-slate-700 px-1 rounded font-bold font-mono">
+                        <span className="text-xs bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded font-bold font-mono">
                           {item.priceLabel} 規格
                         </span>
                       </div>
 
                       {/* Sweetness and Ice list */}
                       <div className="grid grid-cols-2 gap-2 pt-1">
-                        <div className="bg-blue-50/40 border border-blue-100/50 px-2 py-1 rounded-md text-center">
-                          <span className="text-[10px] text-blue-700 block uppercase font-bold">甜度</span>
-                          <span className="text-xs font-bold text-blue-900">{item.sweetness}</span>
+                        <div className="bg-blue-50/60 border border-blue-100/80 px-2 py-1.5 rounded-lg text-center">
+                          <span className="text-xs text-blue-700 block uppercase font-bold">甜度</span>
+                          <span className="text-sm font-black text-blue-950">{item.sweetness}</span>
                         </div>
-                        <div className="bg-slate-100 border border-slate-200 px-2 py-1 rounded-md text-center">
-                          <span className="text-[10px] text-slate-500 block uppercase font-bold">冰塊</span>
-                          <span className="text-xs font-bold text-slate-800">{item.ice}</span>
+                        <div className="bg-slate-100 border border-slate-200 px-2 py-1.5 rounded-lg text-center">
+                          <span className="text-xs text-slate-600 block uppercase font-bold">冰塊</span>
+                          <span className="text-sm font-black text-slate-800">{item.ice}</span>
                         </div>
                       </div>
 
                       {/* Addons highlight */}
                       {item.addons.length > 0 && (
-                        <div className="bg-red-50 border border-red-100/50 p-2 rounded-lg text-xs mt-1.5 flex items-start gap-1.5">
-                          <Flame className="w-3.5 h-3.5 text-red-600 shrink-0 mt-0.5 animate-bounce" />
+                        <div className="bg-red-50 border border-red-200 p-2.5 rounded-lg text-sm mt-1.5 flex items-start gap-1.5">
+                          <Flame className="w-4 h-4 text-red-600 shrink-0 mt-0.5 animate-bounce" />
                           <div>
-                            <span className="font-bold text-red-900 block">加配料 (務必注意)：</span>
-                            <span className="text-red-700 font-bold">
+                            <span className="font-bold text-red-900 block text-xs">加配料 (務必注意)：</span>
+                            <span className="text-red-700 font-bold text-sm">
                               {item.addons.map(a => a.name).join('、')}
                             </span>
                           </div>
@@ -208,12 +208,12 @@ export default function KitchenView({ orders }: KitchenViewProps) {
                 </div>
 
                 {/* Completion Action */}
-                <div className="p-3 bg-slate-50 border-t border-slate-100 shrink-0">
+                <div className="p-3.5 bg-slate-50 border-t border-slate-100 shrink-0">
                   <button
                     onClick={() => handleOrderDone(order.id)}
-                    className="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-black text-sm py-2.5 rounded-xl transition-all shadow-sm flex items-center justify-center gap-1.5"
+                    className="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-black text-base py-3 rounded-xl transition-all shadow-sm flex items-center justify-center gap-2"
                   >
-                    <Check className="w-4 h-4" />
+                    <Check className="w-5 h-5" />
                     <span>製作完畢，送單！</span>
                   </button>
                 </div>
@@ -229,8 +229,8 @@ export default function KitchenView({ orders }: KitchenViewProps) {
               <ChefHat className="w-8 h-8 text-emerald-600" />
             </div>
             <div>
-              <p className="font-semibold text-slate-800 text-sm">目前無待製作飲品</p>
-              <p className="text-xs text-slate-400 mt-1 max-w-[280px] mx-auto leading-relaxed">
+              <p className="font-bold text-slate-800 text-base">目前無待製作飲品</p>
+              <p className="text-sm text-slate-500 mt-1 max-w-[280px] mx-auto leading-relaxed">
                 所有訂單均已製作完成！請等待前台顧客下單並付款。
               </p>
             </div>
